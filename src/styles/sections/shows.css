@@ -1,0 +1,45 @@
+#shows {
+  background: var(--red2);
+  background: linear-gradient(160deg, #9b2321, #6d1616);
+}
+
+#shows h2 {
+  color: #fff;
+}
+
+#shows .cities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 72px);
+}
+
+#shows h3 {
+  font: 700 15px Rubik, sans-serif;
+  color: #f3c9c4;
+  margin: 0 0 10px;
+}
+
+#shows ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#shows li {
+  font: 800 clamp(26px, 4vw, 44px) / 1.2 Rubik, sans-serif;
+  color: #fff;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+#shows li small {
+  font: 500 15px "Instrument Sans", sans-serif;
+  color: #f3c9c4;
+  margin-left: 10px;
+}
+
+@media (max-width: 600px) {
+  #shows .cities {
+    grid-template-columns: 1fr;
+  }
+}

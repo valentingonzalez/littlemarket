@@ -1,0 +1,83 @@
+#video .frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 55%, #3a1615 0%, #150d0c 60%, #0b0807 100%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+
+#video .frame svg.l {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--red);
+  opacity: 0.85;
+}
+
+#video .play {
+  position: relative;
+  width: clamp(64px, 9vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 12px rgba(195, 48, 45, 0.15), 0 0 80px rgba(195, 48, 45, 0.5);
+}
+
+#video .play::after {
+  content: "";
+  border-left: 26px solid #fff;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  margin-left: 8px;
+}
+
+#video .cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px clamp(16px, 3vw, 32px);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), transparent);
+  text-align: left;
+}
+
+#video .cap b {
+  font: 800 clamp(20px, 3vw, 30px) / 1.1 Rubik, sans-serif;
+  display: block;
+}
+
+#video .cap span {
+  color: var(--dim);
+  font-size: 15px;
+}
+
+#video .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+#video .head h2 {
+  margin: 0;
+}
+
+#video .head p {
+  margin: 0;
+  color: var(--dim);
+  max-width: 44ch;
+}
