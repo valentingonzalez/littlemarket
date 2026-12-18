@@ -14,9 +14,38 @@ document.getElementById("clips").innerHTML = clips
     const preload = poster ? "none" : "metadata";
     const cover = poster ? ` poster="${text(poster)}"` : "";
     const caption = detail ? `<span>${text(detail)}</span>` : "";
-    return `<article class="card"><video src="${source}"${cover} controls playsinline preload="${preload}" aria-label="${text(title)}"></video><div class="info"><b>${text(title)}</b>${caption}</div></article>`;
+    return `<article class="card"><div class="shot"><video src="${source}"${cover} playsinline preload="${preload}" aria-label="${text(title)}"></video><button class="play" type="button" aria-label="Play ${text(title)}"><span></span></button></div><div class="info"><b>${text(title)}</b>${caption}</div></article>`;
   })
   .join("");
+
+for (const video of document.querySelectorAll("video")) {
+  const button = video.nextElementSibling;
+  if (!(button instanceof HTMLButtonElement)) continue;
+
+  let started = false;
+  button.addEventListener("click", () => {
+    video.play();
+  });
+  video.addEventListener("play", () => {
+    started = true;
+    button.hidden = true;
+    video.controls = true;
+    if (video.id === "mv") {
+      for (const caption of document.querySelectorAll("#video .credit, #video .credit-sub")) {
+        caption.hidden = true;
+      }
+    }
+  });
+  video.addEventListener("pause", () => {
+    button.hidden = false;
+    button.classList.toggle("docked", started && !video.ended);
+  });
+  video.addEventListener("ended", () => {
+    button.hidden = false;
+    button.classList.remove("docked");
+    video.controls = false;
+  });
+}
 
 document.addEventListener(
   "play",

@@ -1,0 +1,67 @@
+.play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.play[hidden] {
+  display: none;
+}
+
+.play span {
+  width: clamp(64px, 9vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 12px rgba(195, 48, 45, 0.15), 0 0 80px rgba(195, 48, 45, 0.5);
+  transition: transform 0.2s;
+}
+
+.play:hover span,
+.play:focus-visible span {
+  transform: scale(1.06);
+}
+
+.play:focus-visible span {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.play span::after {
+  content: "";
+  border-left: 26px solid #fff;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  margin-left: 8px;
+}
+
+.play.docked {
+  bottom: 48px;
+  pointer-events: none;
+}
+
+.play.docked span {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#live .play span {
+  width: 64px;
+  box-shadow: 0 0 0 10px rgba(195, 48, 45, 0.15), 0 0 40px rgba(195, 48, 45, 0.45);
+}
+
+#live .play span::after {
+  border-left-width: 18px;
+  border-top-width: 11px;
+  border-bottom-width: 11px;
+  margin-left: 5px;
+}

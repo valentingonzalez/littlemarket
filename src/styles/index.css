@@ -1,5 +1,6 @@
 @import "./base.css";
 @import "./components/button.css";
+@import "./components/play.css";
 @import "./components/nav.css";
 @import "./components/stroke.css";
 @import "./sections/hero.css";

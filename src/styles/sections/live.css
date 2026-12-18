@@ -17,6 +17,10 @@
   border-color: var(--red);
 }
 
+#live .shot {
+  position: relative;
+}
+
 #live video {
   display: block;
   width: 100%;
